@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CurrConv">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Currency Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="tabs">
+      <button class="tab active" data-tab="vietnam">🇻🇳 Vietnam</button>
+      <button class="tab" data-tab="thailand">🇹🇭 Thailand</button>
+    </nav>
+
+    <main class="converter" id="converter">
+      <!-- Vietnam Tab -->
+      <section class="tab-content active" id="tab-vietnam">
+        <div class="rate-info">
+          <span class="rate-label">1 USD = <span id="vnd-rate">—</span> VND</span>
+          <span class="rate-time" id="vnd-time"></span>
+        </div>
+
+        <div class="input-group">
+          <div class="input-row">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="usd-input-vn" inputmode="decimal" placeholder="0.00" step="any">
+            <span class="currency-code">USD</span>
+          </div>
+          <div class="swap-icon" id="swap-vn">⇅</div>
+          <div class="input-row">
+            <span class="currency-symbol">₫</span>
+            <input type="number" id="vnd-input" inputmode="numeric" placeholder="0" step="any">
+            <span class="currency-code">VND</span>
+          </div>
+        </div>
+
+        <div class="result-display" id="result-vn">
+          <div class="result-compact" id="result-vn-compact"></div>
+          <div class="result-full" id="result-vn-full"></div>
+        </div>
+
+        <h3 class="bills-title">Vietnamese Banknotes</h3>
+        <div class="bills-grid" id="bills-vn"></div>
+      </section>
+
+      <!-- Thailand Tab -->
+      <section class="tab-content" id="tab-thailand">
+        <div class="rate-info">
+          <span class="rate-label">1 USD = <span id="thb-rate">—</span> THB</span>
+          <span class="rate-time" id="thb-time"></span>
+        </div>
+
+        <div class="input-group">
+          <div class="input-row">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="usd-input-th" inputmode="decimal" placeholder="0.00" step="any">
+            <span class="currency-code">USD</span>
+          </div>
+          <div class="swap-icon" id="swap-th">⇅</div>
+          <div class="input-row">
+            <span class="currency-symbol">฿</span>
+            <input type="number" id="thb-input" inputmode="numeric" placeholder="0" step="any">
+            <span class="currency-code">THB</span>
+          </div>
+        </div>
+
+        <div class="result-display" id="result-th">
+          <div class="result-compact" id="result-th-compact"></div>
+          <div class="result-full" id="result-th-full"></div>
+        </div>
+
+        <h3 class="bills-title">Thai Banknotes</h3>
+        <div class="bills-grid" id="bills-th"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
